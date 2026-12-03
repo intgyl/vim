@@ -1,8 +1,5 @@
-source $HOME/.vim/bin/tools/common/easyssh.sh
 source $HOME/.vim/bin/tools/common/gt.sh
-source $HOME/.vim/bin/tools/common/envsetup.sh
 source $HOME/.vim/bin/tools/common/gg.sh
-source $HOME/.vim/bin/tools/common/ast.sh
 source $HOME/.vim/bin/tools/common/tounix.sh
 source $HOME/.vim/bin/tools/common/com.sh
 source $HOME/.vim/bin/tools/common/where_which.sh
@@ -13,7 +10,6 @@ source $HOME/.vim/bin/tools/common/suffix.sh
 source $HOME/.vim/bin/tools/common/killpid.sh
 source $HOME/.vim/bin/tools/common/list_all.sh
 source $HOME/.vim/bin/tools/common/list_target.sh
-source $HOME/.vim/bin/tools/common/make_cscope
 source $HOME/.vim/bin/tools/common/git_find_big.sh
 source $HOME/.vim/bin/tools/common/find-big.sh
 
@@ -36,7 +32,6 @@ alias c4='cd ../../../..'
 alias n='nautilus .'
 alias cr='croot'
 alias f='find ./ -iname'
-alias repoall='repo forall -c '
 alias log='cd $HOME/log/minicom_log/`LCALL=C date +%F`'
 alias gb='git branch'
 alias gc='git checkout'
@@ -46,11 +41,7 @@ alias gd='git diff'
 alias ga='git add'
 alias gm='git commit'
 alias gw='git show'
-alias gdt='git difftool -y -t vimdiff'
-alias gdth='git difftool -y -t vimdiff HEAD^'
-alias arb='adb reboot bootloader'
 alias sf='sudo fastboot'
-alias R='ctags -R'
 alias ls='ls --show-control-chars --color=auto'
 alias ll='ls -alF'
 alias la='ls -A'
@@ -64,11 +55,12 @@ alias lsl='ls'
 alias sls='ls'
 alias rm='rm -i'
 alias cp='cp -a'
+alias gl='tig log'
+alias glu='gitui'
 alias yd='$HOME/.vim/bin/tools/common/yd'
 alias proxy='export http_proxy=socks5://127.0.0.1:7890; export https_proxy=socks5://127.0.0.1:7891'
 alias unproxy='unset http_proxy; unset https_proxy'
 #curl cip.cc
-#alias fastboot='cat $HOME/.data_my_passwd | sudo -S fastboot'
 
 login=`who am i | awk -F " " '{print $5}'`
 
@@ -77,15 +69,6 @@ login=`who am i | awk -F " " '{print $5}'`
 # add ip_addr
 #export PS1='${debian_chroot:+($debian_chroot)}\n\[\e[31m\][\t]\[\e[m\]\[\e[36m\][\u@$(ip_addr)]\[\e[m\]\[\e[33m\]\w\[\e[m\]\[\e[32m\]$(git_branch)\[\e[m\]\n@ '
 if [ `uname -s` == "Linux" ]; then
-	# alias grep='$HOME/.vim/bin/tools/linux/grep --color=auto'
-	alias astyle='$HOME/.vim/bin/tools/linux/astyle'
-	alias cpg='$HOME/.vim/bin/tools/linux/cp -ag'
-	alias mvg='$HOME/.vim/bin/tools/linux/mv -g'
-	alias glu='$HOME/.vim/bin/tools/linux/gitui'
-	alias gl='$HOME/.vim/bin/tools/linux/tig log'
-#	alias gla='function _gla(){ $HOME/.vim/bin/tools/linux/tig log --author="$1";};_gla'
-	alias tig='$HOME/.vim/bin/tools/linux/tig'
-
 	myip=`hostname -I | sed 's/[ \t ]*$//g'`
 	if [ "$login" != "(:0.0)" -a "$login" != "" -a "$login" != "(:0)" ]; then
 
@@ -96,14 +79,6 @@ if [ `uname -s` == "Linux" ]; then
 	fi
 
 elif [ `uname -s` == "Darwin" ]; then
-	alias grep='$HOME/.vim/bin/tools/mac/grep --color=auto'
-	alias astyle='$HOME/.vim/bin/tools/mac/astyle'
-	alias cpg='$HOME/.vim/bin/tools/mac/cp -ag'
-	alias mvg='$HOME/.vim/bin/tools/mac/mv -g'
-	alias glu='$HOME/.vim/bin/tools/mac/gitui'
-	alias gl='$HOME/.vim/bin/tools/mac/tig log'
-#	alias gla='function _gla(){ $HOME/.vim/bin/tools/mac/tig log --author="$1";};_gla'
-	alias tig='$HOME/.vim/bin/tools/mac/tig'
 	source $HOME/.vim/soft_config/iterm2/tab_color.sh
 	if [ "$login" != "(:0.0)" -a "$login" != "" -a "$login" != "(:0)" ]; then
 
@@ -145,19 +120,3 @@ function ip_addr {
 	echo "$ip"
 }
 
-#if [ "$color_prompt" = yes  ]; then
-#	PS1='${debian_chroot:+($debian_chroot)}\n\[\e[31m\][\t]\[\e[m\]\[\e[33m\]\w \[\e[m\]\n\$ '
-#fi
-
-#  If this is an xterm set the title to user@host:dir
-# case "$TERM" in
-# xterm*|rxvt*)
-     PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
-#     ;;
-# *)
-#     ;;
-# esac
-#
-#export JAVA_HOME=$HOME/tools/jdk/jdk1.6.0_35
-#export PATH=$JAVA_HOME/bin:$PATH
-#export CLASSPATH=:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar

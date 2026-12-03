@@ -34,8 +34,6 @@ echo "source $HOME/.vim/bin/source.rc" >> $HOME/.bashrc
 #authorized_keys
 
 #vim
-sudo add-apt-repository ppa:jonathonf/vim -y
-sudo $apt update
 sudo $apt install -y vim
 
 #indent
@@ -45,7 +43,9 @@ sudo $apt install -y universal-ctags
 sudo $apt install -y cscope
 
 sudo cp $HOME/.vim/bin/other/vim.desktop /usr/share/applications/
-sudo sed -i 's/gedit/vim/g' /etc/gnome/defaults.list
+if [ -f /etc/gnome/defaults.list ]; then
+	sudo sed -i 's/gedit/vim/g' /etc/gnome/defaults.list
+fi
 
 #UART DEBUG
 sudo $apt install -y minicom
@@ -66,13 +66,13 @@ sudo $apt install -y ccache
 sudo $apt install -y openssh-server
 
 #android adb fastboot
-sudo $apt install -y android-tools-adb
-sudo $apt install -y android-tools-fastboot
+sudo $apt install -y adb
+sudo $apt install -y fastboot
 sudo usermod -a -G audio `whoami`
 
 #unzip unrar 7z
 sudo $apt install -y unzip unrar
-sudo $apt install -y p7zip-full
+sudo $apt install -y 7zip
 
 #dos2unix
 sudo $apt install -y dos2unix
@@ -83,9 +83,6 @@ sudo $apt install -y meld
 #tree
 sudo $apt install -y tree
 
-#for goagent
-sudo $apt install -y python-vte
-
 #16 editor
 sudo $apt install -y hexedit
 
@@ -94,23 +91,18 @@ sudo $apt install -y gimp
 sudo $apt install -y gparted
 
 #PDF printer :print to pdf format. default out_dir $HOME/PDF/
-sudo $apt install -y cups-pdf
+sudo $apt install -y printer-driver-cups-pdf
 
-# used to modify the noticication
+# used to modify the notification
 sudo $apt install -y mate-notification-daemon
-sudo $apt remove notify-osd
+if dpkg -s notify-osd >/dev/null 2>&1; then
+	sudo $apt remove -y notify-osd
+fi
 
 sudo $apt install -y dconf-editor
 
-#open the terminal on right click
-
-if [ $version -lt 15 ]
-then
-	sudo $apt install -y nautilus-open-terminal
-fi
-
 #codec
-sudo $apt intall ubuntu-restricted-extras
+sudo $apt install -y ubuntu-restricted-extras
 
 git config --global core.editor vim
 git config --global merge.tool vimdiff
@@ -124,54 +116,46 @@ sudo $apt install -y gperf
 sudo $apt install -y gnupg
 sudo $apt install -y flex
 sudo $apt install -y bison
-sudo $apt install -y gperf
 sudo $apt install -y build-essential
 sudo $apt install -y zip
 sudo $apt install -y curl
 sudo $apt install -y libc6-dev
-sudo $apt install -y libncurses5-dev:i386
+sudo $apt install -y libncurses-dev:i386
 sudo $apt install -y x11proto-core-dev
 sudo $apt install -y libx11-dev:i386
-sudo $apt install -y libreadline6-dev:i386
-sudo $apt install -y g++-multilib
-sudo $apt install -y mingw32
+sudo $apt install -y libreadline-dev:i386
+# g++-multilib conflicts with cross compilers (gcc-arm-linux-gnueabi / gcc-aarch64-linux-gnu) on Ubuntu 26.04.
+# sudo $apt install -y g++-multilib
+sudo $apt install -y mingw-w64
 sudo $apt install -y tofrodos
-sudo $apt install -y python-markdown
+sudo $apt install -y python3-markdown
 sudo $apt install -y libxml2-utils
 sudo $apt install -y xsltproc
-sudo $apt install -y libxml2-utils
-sudo $apt install -y libncurses5-dev
+sudo $apt install -y libncurses-dev
 sudo $apt install -y libssl-dev
 sudo $apt install -y device-tree-compiler
 sudo $apt install -y openssl
-sudo $apt install -y expect-dev
 sudo $apt install -y texinfo
 sudo $apt install -y libgmp-dev
 sudo $apt install -y libcurl4-openssl-dev
 sudo $apt install -y libsystemd-dev
-sudo $apt install -y libssl-dev
 sudo $apt install -y u-boot-tools
-sudo $apt install -y libncurses5
+sudo $apt install -y libncurses6
 sudo $apt install -y gawk
-sudo $apt install -y liblz4-tool
+sudo $apt install -y lz4
 sudo $apt install -y ant daemon expect htop lib32z1 \
-	libdatetime-perl liblua5.2-dev  libstring-approx-perl \
+	libdatetime-perl liblua5.2-dev libstring-approx-perl \
 	libstring-shellquote-perl libswitch-perl libtext-glob-perl \
-	libxml2:i386  libxml-parser-perl lua5.2 mysql-client \
-	python-mysqldb subversion xbindkeys  xclip xmlstarlet \
-	libssl-dev zlib1g-dev global qemu \
-	gcc-arm-linux-gnueabi build-essential gdb-arm-none-eabi \
+	libxml2-16:i386 libxml-parser-perl lua5.2 mysql-client \
+	python3-mysqldb subversion xbindkeys xclip xmlstarlet \
+	zlib1g-dev global qemu-system qemu-user \
+	gcc-arm-linux-gnueabi gdb-multiarch \
 	gcc-aarch64-linux-gnu trace-cmd kernelshark g++-arm-linux-gnueabi \
-	g++-aarch64-linux-gnu libdw-dev systemtap xfsprogs libncursesw5-dev \
-	unity-tweak-tool policycoreutils liblz4-tool cflow graphviz gawk
+	g++-aarch64-linux-gnu libdw-dev systemtap xfsprogs \
+	policycoreutils cflow graphviz
 
-# icecream-sundae
-
-sudo $apt install -y python3 python3-pip
-python3 -m pip install meson
-python3 -m pip install ninja
-sudo apt install -y python3-pyelftools python-pyelftools
-pip3 install 'python-lsp-server[all]'
+# Use distro packages instead of global pip install (blocked by PEP 668 on Ubuntu 26.04).
+sudo $apt install -y python3 python3-pip meson ninja-build python3-pyelftools python3-pylsp
 
 cd $HOME
 source $HOME/.bashrc

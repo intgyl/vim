@@ -1,6 +1,5 @@
 source "$HOME/.vim/bin/tools/common/gt.sh"
 source "$HOME/.vim/bin/tools/common/gg.sh"
-source "$HOME/.vim/bin/tools/common/ast.sh"
 source "$HOME/.vim/bin/tools/common/tounix.sh"
 source "$HOME/.vim/bin/tools/common/com.sh"
 source "$HOME/.vim/bin/tools/common/where_which.sh"
@@ -11,7 +10,6 @@ source "$HOME/.vim/bin/tools/common/suffix.sh"
 source "$HOME/.vim/bin/tools/common/killpid.sh"
 source "$HOME/.vim/bin/tools/common/list_all.sh"
 source "$HOME/.vim/bin/tools/common/list_target.sh"
-source "$HOME/.vim/bin/tools/common/make_cscope"
 source "$HOME/.vim/bin/tools/common/git_find_big.sh"
 source "$HOME/.vim/bin/tools/common/find-big.sh"
 
@@ -67,8 +65,6 @@ HIST_STAMPS="yyyy-mm-dd"
 
 alias git='LANG=en_GB git'
 
-alias lindent='$HOME/.vim/bin/tools/common/lindent'
-
 alias ..='cd ..'
 alias c2='cd ../../'
 alias c3='cd ../../..'
@@ -77,7 +73,6 @@ alias c4='cd ../../../..'
 alias n='nautilus .'
 alias cr='croot'
 alias f='find ./ -iname'
-alias repoall='repo forall -c '
 
 alias log='cd "$HOME/log/minicom_log/$(LC_ALL=C date +%F)"'
 
@@ -89,10 +84,7 @@ alias gd='git diff'
 alias ga='git add'
 alias gm='git commit'
 alias gw='git show'
-alias gdt='git difftool -y -t vimdiff'
-alias gdth='git difftool -y -t vimdiff HEAD^'
 
-alias arb='adb reboot bootloader'
 alias sf='sudo fastboot'
 
 alias ls='ls --color=auto'
@@ -110,6 +102,8 @@ alias sls='ls'
 
 alias rm='rm -i'
 alias cp='cp -a'
+alias gl='tig log'
+alias glu='gitui'
 
 alias yd='$HOME/.vim/bin/tools/common/yd'
 
@@ -118,18 +112,11 @@ alias yd='$HOME/.vim/bin/tools/common/yd'
 alias proxy='export https_proxy=http://192.168.10.3:7890 http_proxy=http://192.168.10.3:7890 all_proxy=socks5://192.168.10.3:7891'
 alias unproxy='unset http_proxy https_proxy all_proxy'
 
+# Clear legacy aliases pointing to removed ~/.vim/bin/tools/ binaries on reload.
+unalias astyle cpg mvg tig 2>/dev/null || true
+
 case "$(uname -s)" in
 	Linux)
-		# alias grep='$HOME/.vim/bin/tools/linux/grep --color=auto'
-
-		alias astyle='$HOME/.vim/bin/tools/linux/astyle'
-		# alias cpg='$HOME/.vim/bin/tools/linux/cp -ag'
-		alias mvg='$HOME/.vim/bin/tools/linux/mv -g'
-		alias glu='$HOME/.vim/bin/tools/linux/gitui'
-		alias gl='$HOME/.vim/bin/tools/linux/tig log'
-		# alias gla='function _gla(){ $HOME/.vim/bin/tools/linux/tig log --author="$1";};_gla'
-		alias tig='$HOME/.vim/bin/tools/linux/tig'
-
 	# Linux ls usually supports --color. Keep the original behavior.
 	alias ls='ls --show-control-chars --color=auto'
 
@@ -143,15 +130,6 @@ Darwin)
 	if command -v gls >/dev/null 2>&1; then
 		alias ls='gls --show-control-chars --color=auto'
 	fi
-
-	alias grep='$HOME/.vim/bin/tools/mac/grep --color=auto'
-	alias astyle='$HOME/.vim/bin/tools/mac/astyle'
-	alias cpg='$HOME/.vim/bin/tools/mac/cp -ag'
-	alias mvg='$HOME/.vim/bin/tools/mac/mv -g'
-	alias glu='$HOME/.vim/bin/tools/mac/gitui'
-	alias gl='$HOME/.vim/bin/tools/mac/tig log'
-	# alias gla='function _gla(){ $HOME/.vim/bin/tools/mac/tig log --author="$1";};_gla'
-	alias tig='$HOME/.vim/bin/tools/mac/tig'
 
 	# iTerm2 tab color configuration.
 	[[ -f "$HOME/.vim/soft_config/iterm2/tab_color.sh" ]] &&

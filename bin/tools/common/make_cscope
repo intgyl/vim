@@ -1,3 +1,0 @@
-maketag() {
-	cscope -Rbkq
-}
