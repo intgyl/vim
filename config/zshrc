@@ -161,13 +161,25 @@ bindkey '^[[1;5D' backward-word
 bindkey '^[Oc' forward-word
 bindkey '^[Od' backward-word
 
-# History search
-bindkey '^[[A' history-search-backward
-bindkey '^[[B' history-search-forward
-bindkey '^P' history-search-backward
-bindkey '^N' history-search-forward
+# History search: match full prefix up to cursor and keep cursor position (like Bash)
+bindkey '^[[A' history-beginning-search-backward
+bindkey '^[[B' history-beginning-search-forward
+bindkey '^[OA' history-beginning-search-backward
+bindkey '^[OB' history-beginning-search-forward
+[[ -n "${terminfo[kcuu1]-}" ]] && bindkey "${terminfo[kcuu1]}" history-beginning-search-backward
+[[ -n "${terminfo[kcud1]-}" ]] && bindkey "${terminfo[kcud1]}" history-beginning-search-forward
+bindkey '^P' history-beginning-search-backward
+bindkey '^N' history-beginning-search-forward
 
 bindkey '^V' create_completion
+
+# Complete only the prefix before the cursor, ignoring trailing characters (like Bash).
+# Preserve the z plugin's Tab wrapper when active by overriding its delegated binding.
+if (( $+widgets[_zshz_zle_completion_widget] )); then
+	ZSHZ[TAB_BINDING]=expand-or-complete-prefix
+else
+	bindkey '^I' expand-or-complete-prefix
+fi
 
 # The z plugin's Tab wrapper (_zshz_zle_completion_widget) starts with an
 # underscore, so zsh-autosuggestions never wraps it; zsh-syntax-highlighting
